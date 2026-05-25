@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISOLATE by YGM | Premium Immersive Dining, Civil Lines Jhansi</title>
+  <meta name="description" content="Experience Headquarter Isolate, Jhansi's premier luxury dining lounge and private cabin party suites. North Indian, Mughlai, Chinese, and bakery specialties.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor" id="cursor-dot"></div>
+  <div class="custom-cursor-ring" id="cursor-ring"></div>
+
+  <!-- 3D WebGL Background Canvas Container -->
+  <div id="webgl-container"></div>
+
+  <!-- Header & Navigation -->
+  <header id="header">
+    <div class="logo-container">
+      <!-- Store Crown YGM badge -->
+      <div class="logo-badge">YGM</div>
+      <div class="logo-text-wrapper">
+        <a href="#" class="logo">ISOLATE<span>E</span></a>
+        <span class="logo-sub">BY HEADQUARTER</span>
+      </div>
+    </div>
+    
+    <nav id="nav-menu">
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-item">Home</a></li>
+        <li><a href="#concept" class="nav-item">Concept</a></li>
+        <li><a href="#menu" class="nav-item">Menu</a></li>
+        <li><a href="#cabins" class="nav-item">Cabins</a></li>
+        <li><a href="#bakery" class="nav-item">Bakery</a></li>
+      </ul>
+      <div class="nav-controls">
+        <!-- Audio Ambient Toggle -->
+        <button class="audio-toggle" id="audio-toggle" aria-label="Toggle soundscape">
+          <div class="audio-waves" id="audio-waves">
+            <span class="wave"></span>
+            <span class="wave"></span>
+            <span class="wave"></span>
+            <span class="wave"></span>
+          </div>
+          <span id="audio-status">SOUND: OFF</span>
+        </button>
+        <a href="#reserve" class="btn-reserve-nav nav-item">Book Cabin</a>
+      </div>
+    </nav>
+    
+    <!-- Mobile Hamburger Toggle -->
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Isolate Mode Instructions Toast -->
+  <div class="isolate-instruction" id="isolate-instruction">
+    <span>ISOLATE MODE ACTIVE</span> &bull; Drag mouse to orbit view &bull; Click orb button to return
+  </div>
+
+  <!-- Main Scrollable Content Layer -->
+  <main>
+    
+    <!-- Section 1: Hero -->
+    <section id="hero">
+      <div class="hero-content">
+        <span class="hero-tag">CIVIL LINES &bull; JHANSI</span>
+        <h1 class="hero-title">Step Into <span>Culinary</span> Seclusion.</h1>
+        <p class="hero-description">
+          Welcome to YGM Isolate. Experience Jhansi's most atmospheric dining room. Indulge in private sounds, glowing lights, and a rich, curated menu of Mughlai, Continental, and Chinese delicacies.
+        </p>
+        <div class="hero-buttons">
+          <a href="#reserve" class="btn-primary nav-item">Book a Suite</a>
+          <a href="#menu" class="btn-secondary nav-item">View Menu</a>
+        </div>
+      </div>
+      
+      <div class="scroll-indicator">
+        <div class="scroll-line"></div>
+        <span class="scroll-text">SCROLL TO DISCOVER</span>
+      </div>
+    </section>
+
+    <!-- Section 2: The Concept -->
+    <section id="concept">
+      <div class="concept-grid">
+        <div class="concept-text">
+          <span class="section-tag">Atmosphere</span>
+          <h2 class="section-title">The Art of <span>Isolate</span> Lounge</h2>
+          <p class="concept-paragraph">
+            Located next to Pashupati The Grand in Civil Lines, Headquarter Isolate blends luxury privacy with upscale dining. The interior features dark cozy booths, reflective black glass tables, tall foliage planters, and playful hanging monkey sculptures climbing rope lights.
+          </p>
+          <p class="concept-paragraph" style="font-size: 0.95rem;">
+            Whether choosing our conversational cafe zone or our signature sound-proofed group cabins, our space isolates you from the noise of the city, wrapping you in dim warm lights and ambient lo-fi beats.
+          </p>
+          
+          <div class="concept-highlights">
+            <div class="highlight-item">
+              <span class="highlight-num">01</span>
+              <h3 class="highlight-title">Playful Decor</h3>
+              <p class="highlight-desc">Industrial walls, tall plant features, and artistic rope sculptures.</p>
+            </div>
+            <div class="highlight-item">
+              <span class="highlight-num">02</span>
+              <h3 class="highlight-title">Moody Lights</h3>
+              <p class="highlight-desc">Indirect LED glow under luxury leather booths and flickering candles.</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="concept-media-frame">
+          <img src="assets/cafe_zone.png" alt="YGM Isolate Cafe Dining Area with Monkey Sculptures" class="concept-image">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Cuisines & Menu -->
+    <section id="menu">
+      <span class="section-tag">Menu Highlights</span>
+      <h2 class="section-title">Curated Gastronomy <span>Menu</span></h2>
+      
+      <!-- Filter Tabs -->
+      <ul class="menu-filters">
+        <li><button class="filter-btn active" data-filter="all">All Specialties</button></li>
+        <li><button class="filter-btn" data-filter="soups">Soups & Starters</button></li>
+        <li><button class="filter-btn" data-filter="mains-veg">Vegetarian Mains</button></li>
+        <li><button class="filter-btn" data-filter="mains-nonveg">Non-Veg Mains</button></li>
+        <li><button class="filter-btn" data-filter="desserts">Bakery & Sweets</button></li>
+      </ul>
+      
+      <!-- Menu Cards Grid -->
+      <div class="menu-grid">
+        <!-- Soup 1 -->
+        <div class="menu-card" data-category="soups">
+          <div class="card-header">
+            <span class="card-tag">Specialty Soup</span>
+            <span class="card-price">₹295</span>
+          </div>
+          <div class="card-body">
+            <h3>Chicken Lemon Coriander</h3>
+            <p>Clear chicken broth infused with lemongrass, fresh lime, coriander leaves, and minced organic vegetables.</p>
+          </div>
+          <div class="card-footer">
+            <span>Zesty</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+        
+        <!-- Soup 2 -->
+        <div class="menu-card" data-category="soups">
+          <div class="card-header">
+            <span class="card-tag">Vegetarian</span>
+            <span class="card-price">₹255</span>
+          </div>
+          <div class="card-body">
+            <h3>Cream of Veg Sweet Corn</h3>
+            <p>Thick, velvety sweet corn soup simmered with garden vegetables, white pepper, and melted farm butter.</p>
+          </div>
+          <div class="card-footer">
+            <span>Classic</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+        
+        <!-- Veg Main 1 -->
+        <div class="menu-card" data-category="mains-veg">
+          <div class="card-header">
+            <span class="card-tag">Signature Veg</span>
+            <span class="card-price">₹370</span>
+          </div>
+          <div class="card-body">
+            <h3>Royal Kadai Paneer</h3>
+            <p>Fresh cottage cheese chunks tossed with bell peppers, onions, and freshly ground whole spices in a traditional iron wok gravy.</p>
+          </div>
+          <div class="card-footer">
+            <span>Best Seller</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+        
+        <!-- Veg Main 2 -->
+        <div class="menu-card" data-category="mains-veg">
+          <div class="card-header">
+            <span class="card-tag">Chef's Special</span>
+            <span class="card-price">₹349</span>
+          </div>
+          <div class="card-body">
+            <h3>Headquarter Special Paneer</h3>
+            <p>Stuffed paneer sandwiches simmered in a golden rich cashew-tomato gravy, topped with cream and saffron strands.</p>
+          </div>
+          <div class="card-footer">
+            <span>House Special</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+
+        <!-- Non-Veg Main 1 -->
+        <div class="menu-card" data-category="mains-nonveg">
+          <div class="card-header">
+            <span class="card-tag non-veg">Non-Veg Specialty</span>
+            <span class="card-price">₹550</span>
+          </div>
+          <div class="card-body">
+            <h3>Mutton Rara Punjabi</h3>
+            <p>Tender mutton chunks slow-cooked with spiced minced mutton (keema) in a thick, rich Punjabi-style onion tomato gravy.</p>
+          </div>
+          <div class="card-footer">
+            <span>Spicy</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+
+        <!-- Non-Veg Main 2 -->
+        <div class="menu-card" data-category="mains-nonveg">
+          <div class="card-header">
+            <span class="card-tag non-veg">Royal Mughlai</span>
+            <span class="card-price">₹510</span>
+          </div>
+          <div class="card-body">
+            <h3>Traditional Nalli Nihari</h3>
+            <p>A classic, slow-cooked shank stew with bone marrow, flavored with cardamoms, ginger, fennel, and secret potli spices.</p>
+          </div>
+          <div class="card-footer">
+            <span>Slow Cooked</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+
+        <!-- Non-Veg Main 3 -->
+        <div class="menu-card" data-category="mains-nonveg">
+          <div class="card-header">
+            <span class="card-tag non-veg">Luxury Platter</span>
+            <span class="card-price">₹949</span>
+          </div>
+          <div class="card-body">
+            <h3>Indian Non-Veg Platter</h3>
+            <p>An grand assortment of tandoori fish tikka, smoky mutton seekh kebabs, clay-oven chicken tikka, and reshmi malai tandoor.</p>
+          </div>
+          <div class="card-footer">
+            <span>Feast Platter</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+
+        <!-- Dessert 1 -->
+        <div class="menu-card" data-category="desserts">
+          <div class="card-header">
+            <span class="card-tag">Dessert</span>
+            <span class="card-price">₹60</span>
+          </div>
+          <div class="card-body">
+            <h3>Warm Choco Lava Cake</h3>
+            <p>Soft chocolate sponge cake with a warm, rich molten Belgian chocolate core that flows upon slicing.</p>
+          </div>
+          <div class="card-footer">
+            <span>Sweets</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Private Cabins -->
+    <section id="cabins">
+      <div class="cabins-container">
+        <div class="cabins-showcase">
+          <img src="assets/cabin_anniversary.png" alt="Luxury private dining cabins decorated for anniversary celebrations" class="cabins-image">
+          <div class="cabins-overlay">
+            <div class="overlay-info">
+              <h4>The Anniversary Cabin</h4>
+              <p>Beige tufted leather booths & private gold balloon setup</p>
+            </div>
+            <a href="#reserve" class="btn-reserve-nav nav-item" style="padding: 0.5rem 1rem; font-size: 0.65rem;">Enquire</a>
+          </div>
+        </div>
+        
+        <div class="cabins-text">
+          <span class="section-tag">Private Suites</span>
+          <h2 class="section-title">Exclusive Rooms for <span>Group</span> Parties</h2>
+          <p class="concept-paragraph">
+            Our sound-isolated private cabins are Jhansi's favorite destination for celebrations. Equipped with private lighting setups, personalized music controls, and luxury leather booths, they offer a cozy sanctuary for groups of 15 to 20.
+          </p>
+          
+          <div class="cabin-stats">
+            <div class="stat-box">
+              <span class="stat-val">20</span>
+              <span class="stat-label">Max Guest Capacity</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val">100%</span>
+              <span class="stat-label">Space Seclusion</span>
+            </div>
+          </div>
+          
+          <p class="concept-paragraph" style="font-size: 0.95rem; margin-top: 1rem;">
+            Whether celebrating a birthday or a milestone anniversary, enjoy custom floral arrangements, dedicated butler service, and a curated banquet menu.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Bakery & Patisserie -->
+    <section id="bakery">
+      <div class="bakery-grid">
+        <div class="bakery-info">
+          <span class="section-tag">Oven Bakery</span>
+          <h2 class="section-title">Fresh Baked <span>Cake</span> Formulas</h2>
+          <p class="bakery-description">
+            Celebrate your special moments with custom cakes prepared by our pastry team. From Wild Blueberry whipped-cream sponge cakes to rich double chocolate fudge cakes, we bake with local ingredients and real cocoa.
+          </p>
+          
+          <div class="bakery-features">
+            <div class="bakery-feature-row">
+              <div class="feature-title">Custom Cake Pre-orders</div>
+              <div class="feature-desc">Place your birthday or anniversary cake order 4 hours in advance. Customized text, shapes, and fruit toppings are available.</div>
+            </div>
+            <div class="bakery-feature-row">
+              <div class="feature-title">Gourmet Choco Lava</div>
+              <div class="feature-desc">Simmered hot chocolate lollipops and lava cakes baked fresh every hour and served alongside vanilla bean ice cream.</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bakery-image-container">
+          <img src="assets/cabin_birthday.png" alt="YGM Isolate private cabin decorated for birthday party" class="bakery-image">
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Reservations -->
+    <section id="reserve">
+      <div class="reserve-wrapper glass-panel">
+        <div class="reserve-header">
+          <span class="section-tag">Reservations Office</span>
+          <h2>Reserve Your <span>Cabin</span></h2>
+          <p>Secure your cabin or table. Cabins require booking confirmation from our desk.</p>
+        </div>
+        
+        <form class="reserve-form" id="booking-form">
+          <!-- Notification -->
+          <div class="form-notification" id="form-success">
+            Thank you! Your booking request has been registered. Our hospitality desk (+91 73930 97888) will contact you shortly to confirm the cabin/table status.
+          </div>
+
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required placeholder="e.g. Subham Mishra">
+          </div>
+          
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" required placeholder="e.g. +91 73930 97888">
+          </div>
+          
+          <div class="form-group">
+            <label for="guests">Number of Guests</label>
+            <select id="guests" required>
+              <option value="2">2 Guests (Cozy Table)</option>
+              <option value="4">4 Guests (Standard Table)</option>
+              <option value="6-8">6 - 8 Guests (Large Booth)</option>
+              <option value="cabin-small">8 - 12 Guests (Small Private Cabin)</option>
+              <option value="cabin-large">12 - 20 Guests (Large Private Cabin)</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="date">Preferred Date</label>
+            <input type="date" id="date" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="time">Preferred Time</label>
+            <select id="time" required>
+              <option value="12:30">12:30 PM (Lunch)</option>
+              <option value="14:30">02:30 PM (Lunch)</option>
+              <option value="18:30">06:30 PM (Dinner)</option>
+              <option value="20:30">08:30 PM (Dinner)</option>
+              <option value="22:00">10:00 PM (Late Night)</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="seating">Cabin Preference</label>
+            <select id="seating" required>
+              <option value="anniversary-cabin">Anniversary Setup Cabin (Beige Tufted leather)</option>
+              <option value="birthday-cabin">Birthday Setup Cabin (Balloons & Dark walls)</option>
+              <option value="cafe-zone">Conversational Cafe Area (Monkey Sculptures)</option>
+            </select>
+          </div>
+          
+          <div class="form-group full-width">
+            <label for="requests">Special Event / OCCASION DETAILS</label>
+            <textarea id="requests" rows="4" placeholder="e.g. 1st anniversary celebration, custom cake pre-order, low lighting levels, rose petal table decor..."></textarea>
+          </div>
+          
+          <div class="form-submit-wrapper">
+            <button type="submit" class="btn-submit" id="btn-submit-text">Request Booking</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3>ISOLATE<span>E</span></h3>
+          <p class="footer-desc">A premium private dining cafe and lounge in Civil Lines, Jhansi. Crafting memories over wood fire, oven flour, and silent isolation.</p>
+          <div class="footer-contact-info">
+            T: +91 73930 97888
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#concept">Concept</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#cabins">Private Cabins</a></li>
+            <li><a href="#bakery">Bakery</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Operational Hours</h4>
+          <ul class="footer-links" style="color: var(--color-text-sec); font-size: 0.9rem;">
+            <li>Lunch: 12:30 PM - 04:30 PM</li>
+            <li>Dinner: 06:30 PM - 11:30 PM</li>
+            <li>Open Everyday</li>
+            <li>Valet Parking Available</li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Address</h4>
+          <address class="footer-address">
+            Near Pashupati The Grand,<br>
+            Civil Lines, Jhansi,<br>
+            Uttar Pradesh, India.<br>
+            PIN: 284001
+          </address>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Headquarter Isolate. All rights reserved. Crafted by Antigravity.</p>
+        <ul class="footer-legal-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+        </ul>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Isolate Mode Toggle Controller -->
+  <div class="isolate-toggle-container">
+    <button class="btn-isolate-mode" id="isolate-mode-toggle" aria-label="Toggle ambient isolate mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M2 12h2M20 12h2"></path>
+      </svg>
+      <div class="isolate-tooltip">Ambient Isolate Mode</div>
+    </button>
+  </div>
+
+  <!-- CDN JavaScript Libraries -->
+  <!-- Three.js (Core 3D Engine) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GSAP (Core Animation Engine) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <!-- GSAP ScrollTrigger (Scroll-tied Animations) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  
+  <!-- Core Application Script -->
+  <script src="main.js"></script>
+</body>
+</html>
